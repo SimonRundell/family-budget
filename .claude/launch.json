@@ -1,0 +1,17 @@
+{
+    "version": "0.0.1",
+    "configurations": [
+        {
+            "name": "api-dev-server",
+            "runtimeExecutable": "C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe",
+            "runtimeArgs": ["-S", "localhost:8091", "-t", "E:/budget", "C:/Users/spr/AppData/Local/Temp/claude/E--budget/7c781aa8-f7ed-4200-9749-d8847d8021b5/scratchpad/dev-router.php"],
+            "port": 8091
+        },
+        {
+            "name": "frontend",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": ["run", "dev", "--", "--port", "5173"],
+            "port": 5173
+        }
+    ]
+}

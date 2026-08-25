@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Let /api/* be handled by the api/ directory's own .htaccess and PHP files.
+RewriteRule ^api/ - [L]
+
+# SPA fallback: any other non-file, non-directory request serves the built
+# frontend's index.html so client-side routing (React Router) can take over.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]

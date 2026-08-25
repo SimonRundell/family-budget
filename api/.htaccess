@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# /api/{resource}/{id} -> /api/{resource}/index.php?id={id}
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(members|categories|transactions|budgets)/([0-9]+)/?$ $1/index.php?id=$2 [QSA,L]
+
+# /api/{resource} -> /api/{resource}/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(members|categories|transactions|budgets)/?$ $1/index.php [QSA,L]
+
+# Extension-less routes (e.g. /api/auth/login, /api/reports/summary) -> matching .php file
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [QSA,L]
+
+# Deny direct access to configuration and schema files.
+<FilesMatch "^(\.config\.json|schema\.sql)$">
+    Require all denied
+</FilesMatch>
